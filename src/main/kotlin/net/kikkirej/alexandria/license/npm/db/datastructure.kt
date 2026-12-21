@@ -1,6 +1,6 @@
 package net.kikkirej.alexandria.license.npm.db
 
-import javax.persistence.*
+import jakarta.persistence.*
 
 @Entity(name = "analysis")
 class Analysis(
