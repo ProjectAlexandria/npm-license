@@ -1,4 +1,4 @@
-FROM openjdk:11 as build
+FROM eclipse-temurin:25 as build
 
 COPY mvnw .
 COPY .mvn .mvn
@@ -7,14 +7,15 @@ COPY src src
 
 RUN chmod +x ./mvnw && ./mvnw clean install
 
-FROM node:17
+FROM node:24
 
 ENV JAVA_OPTS='-Xmx128m' \
     HEALTHCHECK_URL=http://localhost:8080/actuator/health
 
 COPY --from=build /target/npm-license-*.jar /npm-license.jar
 
-RUN apt-get update && apt-get install -y openjdk-11-jre && rm -rf /var/lib/apt/lists/*
+COPY --from=eclipse-temurin:25 /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:$PATH
 
 CMD java -jar /npm-license.jar
 
