@@ -16,7 +16,7 @@ import java.io.File
 
 
 @Component
-@ExternalTaskSubscription("npm-license")
+@ExternalTaskSubscription("npm-license-analysis")
 class NpmLicenseExecutor(
     @Autowired val generalProperties: GeneralProperties,
     @Autowired val npmDependencyRepository: NPMDependencyRepository,
